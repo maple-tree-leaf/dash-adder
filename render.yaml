@@ -1,0 +1,15 @@
+# render.yaml — Blueprint file for Render.com deployment
+# Place this in your repo root. When you connect the repo to Render,
+# it will auto-configure everything below.
+
+services:
+  - type: web
+    name: dash-adder
+    env: docker
+    dockerfilePath: ./Dockerfile
+    plan: free                  # Free tier — spins down after 15 min of inactivity
+    region: oregon              # Closest free region; change to: frankfurt, singapore, ohio
+    healthCheckPath: /          # Render pings this to confirm the app is up
+    envVars:
+      - key: PORT
+        value: 8050
