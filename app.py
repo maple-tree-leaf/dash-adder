@@ -169,6 +169,19 @@ def get_history_rows():
         ]
     )
 
+@server.route("/debug-db")
+def debug_db():
+    from flask import jsonify
+    rows = get_recent_calculations(limit=50)
+    return jsonify([
+        {
+            "num1": float(r[0]),
+            "num2": float(r[1]),
+            "result": float(r[2]),
+            "time": str(r[3])
+        }
+        for r in rows
+    ])
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=8050, debug=False)
